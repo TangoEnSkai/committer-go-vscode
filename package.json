@@ -1,0 +1,46 @@
+{
+  "name": "committer-go",
+  "displayName": "committer-go",
+  "description": "Conventional Commits message validation powered by committer-go",
+  "version": "0.1.0",
+  "publisher": "TangoEnSkai",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other"],
+  "keywords": ["git", "commit", "conventional commits", "linting"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TangoEnSkai/committer-go-vscode"
+  },
+  "activationEvents": [
+    "workspaceContains:.committer.yaml",
+    "workspaceContains:.git"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "committer-go",
+      "properties": {
+        "committer-go.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable commit message validation"
+        },
+        "committer-go.binaryPath": {
+          "type": "string",
+          "default": "committer",
+          "description": "Path to the committer binary"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  }
+}
