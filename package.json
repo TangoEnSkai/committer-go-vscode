@@ -4,9 +4,18 @@
   "description": "Conventional Commits message validation powered by committer-go",
   "version": "0.1.0",
   "publisher": "TangoEnSkai",
-  "engines": { "vscode": "^1.85.0" },
-  "categories": ["Other"],
-  "keywords": ["git", "commit", "conventional commits", "linting"],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "commit",
+    "conventional commits",
+    "linting"
+  ],
   "repository": {
     "type": "git",
     "url": "https://github.com/TangoEnSkai/committer-go-vscode"
@@ -28,7 +37,8 @@
         "committer-go.binaryPath": {
           "type": "string",
           "default": "committer",
-          "description": "Path to the committer binary"
+          "description": "Path to the committer binary. Workspaces cannot override it, because the extension runs this program.",
+          "scope": "machine"
         }
       }
     }
@@ -36,11 +46,17 @@
   "scripts": {
     "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",
-    "watch": "tsc -watch -p ./"
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test out/test/*.test.js",
+    "test:integration": "npm run compile && node out/test/integration/run.js"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
-    "@types/vscode": "^1.85.0",
+    "@types/vscode": "~1.85.0",
+    "@vscode/test-electron": "^2.4.0",
     "typescript": "^5.3.0"
-  }
+  },
+  "extensionDependencies": [
+    "vscode.git"
+  ]
 }
